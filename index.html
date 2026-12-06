@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="下载 QualityLens 0.0.9。在设计前把质量规约写进 Spec，在设计后用 CLI 复核条款、反例与缺失证据。">
+  <title>QualityLens CLI · 0.0.9</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5ee;
+      --ink: #17291f;
+      --muted: #4d5d50;
+      --line: #c8cebf;
+      --green: #14633e;
+      --dark: #192f25;
+      --mint: #c7edb5;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: var(--green); text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, pre:focus-visible { outline: 3px solid #a44713; outline-offset: 4px; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--ink); }
+    header a, footer a { color: inherit; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.15rem; font-weight: 750; }
+    .lens { height: 1em; width: 1em; border: 3px solid var(--green); border-radius: 50%; box-shadow: inset 2px -2px var(--mint); }
+    nav { display: flex; gap: clamp(.8rem, 3vw, 2.4rem); font-size: .92rem; }
+    .hero { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding: clamp(3rem, 7vw, 6rem) 0; }
+    .release { color: var(--green); font: 600 .85rem/1.5 var(--mono); letter-spacing: .04em; }
+    h1, h2, h3, p, pre, dl, dd { margin: 0; }
+    h1 { font-size: clamp(2.5rem, 4.65vw, 4.7rem); line-height: 1.18; letter-spacing: -.045em; margin: .95rem 0 1.3rem; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.45rem); line-height: 1.25; letter-spacing: -.035em; }
+    .intro { color: var(--muted); max-width: 33rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; margin-top: 1.8rem; }
+    .primary { padding: .67rem 1.05rem; background: var(--green); color: white; border-radius: 4px; text-decoration: none; font-weight: 650; }
+    .primary:hover { background: var(--dark); }
+    .report { background: var(--dark); color: #f4f7eb; padding: clamp(1.25rem, 3.2vw, 2.4rem); border-radius: 8px; }
+    .report h2 { font-size: 1.55rem; }
+    .report .method { display: block; color: var(--mint); font: .82rem/1.5 var(--mono); margin-bottom: .55rem; }
+    .report dl { margin: 1.15rem 0; }
+    .report dl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .9rem; border-top: 1px solid #4c6052; padding: .72rem 0; }
+    .report dl > div:last-child { border-bottom: 1px solid #4c6052; }
+    .report dt { font-size: .92rem; }
+    .report dd { color: var(--mint); font: .85rem/1.5 var(--mono); }
+    .report p { font-size: .87rem; color: #dbe4d9; }
+    .guide { border-top: 1px solid var(--line); padding: clamp(2.2rem, 5vw, 4rem) 0; display: grid; grid-template-columns: .65fr 1.35fr; gap: clamp(1.25rem, 4vw, 3.5rem); }
+    .guide > div { min-width: 0; }
+    .guide p { margin-bottom: .9rem; }
+    pre { background: #e9ede2; border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; padding: 1.1rem; margin-bottom: 1rem; overflow-x: auto; }
+    code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+    pre code { font-size: .83rem; line-height: 1.65; overflow-wrap: normal; }
+    .resources { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; }
+    footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding: 1.4rem 0; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .hero, .guide { grid-template-columns: minmax(0, 1fr); }
+      .hero { gap: 2rem; }
+      nav { gap: 1rem; }
+    }
+    @media (max-width: 380px) {
+      header { align-items: flex-start; flex-direction: column; gap: .5rem; }
+      .report dl > div { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <span class="brand" lang="en"><span class="lens" aria-hidden="true"></span>QualityLens CLI</span>
+      <nav aria-label="页面导航">
+        <a href="#install">安装与运行</a>
+        <a href="https://github.com/coolplayagent/qualitylens-cli/tree/v0.0.9">源代码</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="release">v0.0.9 · <a href="https://github.com/coolplayagent/qualitylens-cli/releases/tag/v0.0.9">平台与验证记录</a></p>
+          <h1 id="title">把设计风险写成<br>可验收的 Spec</h1>
+          <p class="intro">QualityLens 为设计 Agent 提供质量规约和本地 CLI。起草前确定责任、反例和预期证据，送审后按同一判据核对当前稿件。</p>
+          <div class="actions">
+            <a class="primary" href="https://github.com/coolplayagent/qualitylens-cli/releases/download/v0.0.9/qualitylens-cli-skill-v0.0.9.tar.gz">下载 Skill（tar.gz）</a>
+            <a href="https://github.com/coolplayagent/qualitylens-cli/releases/download/v0.0.9/SHA256SUMS">下载 SHA256SUMS</a>
+          </div>
+        </div>
+        <aside class="report" aria-labelledby="case-title">
+          <span class="method">MTH-SYS-01</span>
+          <h2 id="case-title">跨界责任的正文核对</h2>
+          <dl>
+            <div><dt>指定条款写明约定的责任方</dt><dd>all_prose_present</dd></div>
+            <div><dt>改稿更换责任方</dt><dd>gaps</dd></div>
+            <div><dt>送审材料缺少分析归档</dt><dd>not_verified</dd></div>
+          </dl>
+          <p>正文核对记录条款的位置和差异。场景执行和责任人接受需有各自的证据。</p>
+        </aside>
+      </section>
+      <section class="guide" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">安装与运行</h2>
+        <div>
+          <p>下载发行文件需要仓库读取权限。登录 GitHub 后，将 <code>qualitylens-cli-skill-v0.0.9.tar.gz</code> 和 <code>SHA256SUMS</code> 下载到同一目录。以下示例在 Linux 上运行，请准备 Python 3 和 tar，然后在该目录运行以下命令。</p>
+          <pre tabindex="0" aria-label="校验、解包并查询方法目录"><code>WORK="$(mktemp -d)"
+sha256sum --check SHA256SUMS &amp;&amp; \
+  tar -xzf qualitylens-cli-skill-v0.0.9.tar.gz -C "$WORK"
+export SKILL_DIR="$WORK/qualitylens-cli"
+python3 "$SKILL_DIR/scripts/select_spec.py" list</code></pre>
+          <p>将解出的目录安装到 <code>~/.codex/skills/qualitylens-cli/</code>，在 Codex 中用 <code>$qualitylens-cli</code> 调用。</p>
+          <div class="resources">
+            <a href="https://github.com/coolplayagent/qualitylens-cli/blob/v0.0.9/skills/qualitylens-cli/references/before-design.md">设计前注入规约</a>
+            <a href="https://github.com/coolplayagent/qualitylens-cli/blob/v0.0.9/skills/qualitylens-cli/references/methods.md">按设计问题选择质量方法</a>
+            <a href="https://github.com/coolplayagent/qualitylens-cli/blob/v0.0.9/skills/qualitylens-cli/references/after-design.md">设计后按方法验收</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>QualityLens CLI</span>
+      <a href="https://github.com/coolplayagent/qualitylens-cli/releases/tag/v0.0.9">0.0.9 发行说明</a>
+    </footer>
+  </div>
+</body>
+</html>
