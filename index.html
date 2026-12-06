@@ -81,7 +81,7 @@
     <main>
       <section class="hero" aria-labelledby="title">
         <div>
-          <p class="release">v0.0.9 · <a href="https://github.com/coolplayagent/qualitylens-cli/releases/tag/v0.0.9">平台与验证记录</a></p>
+          <p class="release">v0.0.9 · Linux / Windows · x86_64 / ARM64</p>
           <h1 id="title">把设计风险写成<br>可验收的 Spec</h1>
           <p class="intro">QualityLens 为设计 Agent 提供质量规约和本地 CLI。起草前确定责任、反例和预期证据，送审后按同一判据核对当前稿件。</p>
           <div class="actions">
@@ -103,7 +103,7 @@
       <section class="guide" id="install" aria-labelledby="install-title">
         <h2 id="install-title">安装与运行</h2>
         <div>
-          <p>下载发行文件需要仓库读取权限。登录 GitHub 后，将 <code>qualitylens-cli-skill-v0.0.9.tar.gz</code> 和 <code>SHA256SUMS</code> 下载到同一目录。以下示例在 Linux 上运行，请准备 Python 3 和 tar，然后在该目录运行以下命令。</p>
+          <p>下载发行文件需要仓库读取权限。登录 GitHub 后，将 <code>qualitylens-cli-skill-v0.0.9.tar.gz</code> 和 <code>SHA256SUMS</code> 下载到同一目录。Linux 版本需要 glibc 2.39 或更高版本。准备好 Python 3 和 tar 后，在下载目录执行以下命令。</p>
           <pre tabindex="0" aria-label="校验、解包并查询方法目录"><code>WORK="$(mktemp -d)"
 sha256sum --check SHA256SUMS &amp;&amp; \
   tar -xzf qualitylens-cli-skill-v0.0.9.tar.gz -C "$WORK"
